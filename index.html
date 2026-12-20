@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KFZ-Assistent">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#14213d">
+<title>KFZ-Assistent · DSGVO-Demo</title>
+<style>
+:root{--navy:#14213d;--anth:#2b2f36;--orange:#f28c28;--green:#1f9d55;--bg:#eef1f6;--card:#fff;--muted:#5b6472;--line:#dde2ea;--red:#d64545}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--anth);-webkit-text-size-adjust:100%;line-height:1.45}
+header{background:linear-gradient(135deg,var(--navy),#22335c);color:#fff;padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 16px calc(16px + env(safe-area-inset-left))}
+header h1{margin:0;font-size:21px;letter-spacing:-.2px}
+header h1 span{color:var(--orange)}
+header p{margin:4px 0 10px;font-size:14px;opacity:.85}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(31,157,85,.18);border:1px solid #3fcf7f;color:#c9f5da;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#3fcf7f;flex:none}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:8px calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left));background:var(--navy)}
+nav button{flex:1;min-height:48px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#dfe5f1;font-size:14px;font-weight:600;padding:6px 8px;line-height:1.2}
+nav button.active{background:var(--orange);color:#fff}
+main{padding:14px calc(12px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));max-width:720px;margin:0 auto}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(20,33,61,.08);border:1px solid var(--line);min-width:0}
+.card h2{margin:0 0 10px;font-size:17px;color:var(--navy)}
+.card h3{margin:14px 0 6px;font-size:14px;color:var(--navy);text-transform:uppercase;letter-spacing:.4px}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 6px;color:var(--navy)}
+select,textarea,input{width:100%;font-size:16px;font-family:inherit;border:1px solid #c8cfdb;border-radius:12px;padding:12px;background:#fbfcfe;color:var(--anth);min-height:48px;-webkit-appearance:none;appearance:none}
+textarea{min-height:170px;resize:vertical}
+select{background-image:linear-gradient(45deg,transparent 50%,#5b6472 50%),linear-gradient(135deg,#5b6472 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 12px) 21px;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
+.btn{display:block;width:100%;min-height:50px;border:0;border-radius:14px;font-size:16px;font-weight:700;margin-top:12px;padding:12px}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-ghost{background:#e7ebf2;color:var(--navy)}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.hidden{display:none!important}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-block;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;background:#e7ebf2;color:var(--navy)}
+.u-Hoch{background:#fde2e2;color:var(--red)}.u-Mittel{background:#fff0dc;color:#b8621a}.u-Normal{background:#dcf3e6;color:var(--green)}
+.box{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;background:#f5f7fb;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px}
+.box.draft{background:#f1fbf5;border-color:#bfe7cf}
+.tok{background:#ffe7cc;color:#a24d00;border-radius:5px;padding:0 3px;font-weight:700}
+ul.missing{margin:0;padding-left:20px}ul.missing li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+td{border-bottom:1px solid var(--line);padding:8px 4px;vertical-align:top;overflow-wrap:anywhere}
+td:first-child{width:46%;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#a24d00}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.ok{color:var(--green);font-weight:700}.warn{color:var(--red);font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--anth);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.stars{display:flex;gap:6px}.stars button{flex:1;min-height:48px;border-radius:12px;border:1px solid #c8cfdb;background:#fbfcfe;font-size:20px;color:#c2c8d2}
+.stars button.on{color:var(--orange);border-color:var(--orange);background:#fff6ec}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 16px 24px}
+</style>
+  <meta name="apple-mobile-web-app-title" content="KFZ-Demo">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+</head>
+<body>
+<header>
+  <h1>KFZ-<span>Assistent</span> · Demo</h1>
+  <p>DSGVO-Filter, Triage &amp; Antwort-Entwürfe für Werkstätten</p>
+  <div class="badge" id="offlineBadge"><span class="dot"></span>Lokal &amp; 100 % offline · Kein automatischer Versand</div>
+</header>
+<nav>
+  <button id="tabInq" class="active" type="button">Kundenanfragen (Stufe 2)</button>
+  <button id="tabRev" type="button">Google-Bewertungen (Stufe 1)</button>
+</nav>
+<main>
+<section id="secInq">
+  <div class="card">
+    <h2>Kundenanfrage verarbeiten</h2>
+    <label for="inqDemo">Beispiel (Willich / Viersen)</label>
+    <select id="inqDemo"></select>
+    <label for="inqText">Anfragetext (E-Mail, WhatsApp, Kontaktformular)</label>
+    <textarea id="inqText" placeholder="Eigene Anfrage einfügen…"></textarea>
+    <label for="workshop">Werkstattname</label>
+    <input id="workshop" type="text" value="KFZ-Meisterbetrieb Muster">
+    <div class="row"><button class="btn btn-ghost" id="inqClear" type="button">Leeren</button><button class="btn btn-primary" id="inqRun" type="button">Verarbeiten</button></div>
+  </div>
+  <div id="inqOut" class="hidden">
+    <div class="card">
+      <h2>Triage</h2>
+      <div class="pills"><span class="pill" id="inqCat"></span><span class="pill" id="inqUrg"></span></div>
+      <h3>Fehlende Angaben</h3>
+      <ul class="missing" id="inqMissing"></ul>
+    </div>
+    <div class="card">
+      <h2>1 · DSGVO-Maskierung (lokal)</h2>
+      <div class="pills" id="inqSummary"></div>
+      <h3>Maskierter Text (geht an KI)</h3>
+      <div class="box" id="inqMasked"></div>
+      <div class="note" id="inqLeak"></div>
+      <h3>Platzhalter-Tabelle (bleibt auf dem Gerät)</h3>
+      <table id="inqMap"></table>
+    </div>
+    <div class="card">
+      <h2>2 · Antwort-Entwurf</h2>
+      <h3>Entwurf mit Platzhaltern</h3>
+      <div class="box" id="inqDraftMasked"></div>
+      <h3>Lokal wiederhergestellt</h3>
+      <div class="box draft" id="inqDraft"></div>
+      <button class="btn btn-green" id="inqCopy" type="button">Antwort kopieren</button>
+      <div class="note">Nur Entwurf – Meister prüft &amp; sendet selbst. Kein automatischer Versand.</div>
+    </div>
+  </div>
+</section>
+<section id="secRev" class="hidden">
+  <div class="card">
+    <h2>Google-Bewertung beantworten</h2>
+    <label for="revDemo">Beispiel</label>
+    <select id="revDemo"></select>
+    <label>Sterne</label>
+    <div class="stars" id="stars"></div>
+    <label for="revName">Name des Bewerters</label>
+    <input id="revName" type="text">
+    <label for="revText">Bewertungstext</label>
+    <textarea id="revText"></textarea>
+    <button class="btn btn-primary" id="revRun" type="button">Antwort-Entwurf erstellen</button>
+  </div>
+  <div id="revOut" class="hidden">
+    <div class="card">
+      <h2>Einordnung</h2>
+      <div class="pills"><span class="pill" id="revCat"></span><span class="pill" id="revStars"></span></div>
+      <p class="note" id="revRisk"></p>
+      <h3>Maskierter Text</h3>
+      <div class="box" id="revMasked"></div>
+      <div class="pills" id="revSummary" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h2>Öffentlicher Antwort-Entwurf</h2>
+      <div class="box draft" id="revDraft"></div>
+      <button class="btn btn-green" id="revCopy" type="button">Antwort kopieren</button>
+      <div class="note">DSGVO-sicher: keine Namen, Kennzeichen oder Auftragsdaten öffentlich.</div>
+    </div>
+  </div>
+</section>
+<textarea id="copyFallback" readonly aria-hidden="true" style="position:fixed;top:0;left:-9999px;opacity:0;height:1px;width:1px;min-height:0;font-size:16px"></textarea>
+</main>
+<footer>Regelbasierter lokaler Modus · 0 externe Aufrufe · Demo-Daten fiktiv</footer>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ===== pii_masker.py (1:1 Port) ===== */
+var NON_PLATE_PREFIXES=new Set(["AM","IM","UM","AB","ZU","CA","NR","TEL","FAX","PLZ","HU","AU","EZ","BJ","KM","PS","KW","VW","ID","GL","SL","EUR","CHF","USD","ST","DR","DE","EN","EU","KFZ","PKW","LKW","SUV","ABS","ESP","AGR","DPF","DSG","TDI","TSI","GTI","AMG","BMW","AUD","FIA","FOR","OPE","REN","SKO","MO","DI","MI","DO","FR","SA","SO"]);
+var NON_PLATE_MIDDLE=new Set(["BJ","EZ","KM","PS","KW","CA","NR","VS"]);
+var NON_NAME_WORDS=new Set(["Vielen","Danke","Hallo","Guten","Tag","Morgen","Abend","Bitte","Gerne","Werkstatt","Team","Kundenservice","Termin","Auto","Wagen","Fahrzeug","Rechnung","Preis","Service","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag","Heute","Woche","Monat","Jahr","Uhr","Inspektion","Reifen","Bremsen","Unfall","Motor","Schaden","Telefon","Handy","Email","E-Mail","Kennzeichen","Willich","Viersen","Krefeld","Anrath","Neersen","Schiefbahn"]);
+var WB="(?<![\\p{L}\\p{N}_])", WE="(?![\\p{L}\\p{N}_])"; // Unicode-Wortgrenzen wie Python re
+function ci(w){return w.replace(/\p{L}/gu,function(c){var u=c.toUpperCase(),l=c.toLowerCase();return u===l?c:"["+u+l+"]";});}
+var IBAN_RE=/(?<![A-Za-z0-9])DE\d{2}(?:[\s\-]?\d{4}){4}[\s\-]?\d{2}(?![A-Za-z0-9])/gi;
+var FIN_RE=/(?<![A-Za-z0-9])[A-HJ-NPR-Z0-9]{17}(?![A-Za-z0-9])/g;
+var EMAIL_RE=/(?<![A-Za-z0-9._%+\-])[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}(?![A-Za-z0-9\-])/g;
+var PLATE_HYPHEN_RE=/(?<![A-Za-zÄÖÜäöüß0-9])([A-ZÄÖÜ]{1,3})-([A-Z]{1,2})[ \t\-]?(\d{1,4}[EH]?)(?![A-Za-zÄÖÜäöüß0-9])/g;
+var PLATE_SPACE_RE=/(?<![A-Za-zÄÖÜäöüß0-9])([A-ZÄÖÜ]{1,3})[ \t]+([A-Z]{1,2})[ \t]+(\d{1,4}[EH]?)(?![A-Za-zÄÖÜäöüß0-9])/g;
+var PHONE_RE=new RegExp("(?<!\\d)(?:(?:\\+49|0049)[ \\t\\-./]?(?:\\(0\\)[ \\t\\-./]?)?\\d{2,5}(?:[ \\t\\-./]?\\d){5,10}|0(?:1[5-7]\\d|[2-9]\\d{1,3})[ \\t\\-./]\\d{2,4}(?:[ \\t\\-./]?\\d{2,4}){1,3}|0(?:1[5-7]\\d|[2-9]\\d{2,3})\\d{5,8})(?!\\d)","g");
+var DATE_LIKE_RE=/^\d{2}\.\d{2}\.(?:\d{2}|\d{4})$/;
+var NT="[A-ZÄÖÜ][a-zäöüß]+(?:-[A-ZÄÖÜ][a-zäöüß]+)?";
+var NAME_LABEL_RE=new RegExp("("+WB+"(?:Name|Kunde|Kundin|Absender|Ansprechpartner|Kontakt|Von)[ \\t]*:[ \\t]*)("+NT+"(?:[ \\t]+"+NT+"){0,2})","gu");
+var NAME_INTRO_RE=new RegExp("("+WB+"(?:"+["hier ist","hier spricht","mein Name ist","ich bin","ich heiße","ich heisse"].map(ci).join("|")+")[ \\t]+(?:(?:Herr|Frau)[ \\t]+)?)("+NT+"(?:[ \\t]+"+NT+"){1,2})","gu");
+var NAME_SIGNOFF_RE=new RegExp("("+WB+"(?:Mit freundlichen Grüßen|Mit freundlichen Gruessen|Freundliche Grüße|Freundliche Gruesse|Viele Grüße|Viele Gruesse|Beste Grüße|Beste Gruesse|Schöne Grüße|Herzliche Grüße|Liebe Grüße|MfG|MFG|VG|LG|Gruß|Gruss|Grüße|Gruesse)[,! \\t]*(?:\\r?\\n[ \\t]*|[ \\t]+))("+NT+"(?:[ \\t]+"+NT+"){1,2})","gu");
+var NAME_SALUTATION_RE=new RegExp("("+WB+"(?:Herr|Herrn|Frau)[ \\t]+)("+NT+"(?:[ \\t]+"+NT+")?)","gu");
+function MaskState(){this.counters={};this.v2t=new Map();this.tokenMap={};}
+MaskState.prototype.register=function(label,orig){var key=label+"\u0000"+orig;if(this.v2t.has(key))return this.v2t.get(key);var idx=(this.counters[label]||0)+1;this.counters[label]=idx;var tok="["+label+"_"+idx+"]";this.v2t.set(key,tok);this.tokenMap[tok]=orig;return tok;};
+function isValidFin(c){var l=0,d=0;for(var i=0;i<c.length;i++){if(/[A-Za-z]/.test(c[i]))l++;else if(/[0-9]/.test(c[i]))d++;}return l>=3&&d>=4;}
+function isValidName(c){var w=c.trim().split(/\s+/).filter(Boolean);if(!w.length)return false;for(var i=0;i<w.length;i++){if(NON_NAME_WORDS.has(w[i]))return false;var f=w[i][0];if(f===f.toLowerCase()||f!==f.toUpperCase())return false;}return true;}
+function isValidPhone(c){var s=c.trim();if(DATE_LIKE_RE.test(s))return false;var d=s.replace(/\D/g,"");return d.length>=7&&d.length<=15;}
+function maskText(text){
+  if(!text)return {masked:text,tokenMap:{}};
+  var st=new MaskState(),r=text;
+  r=r.replace(IBAN_RE,function(m){return st.register("IBAN",m);});
+  r=r.replace(FIN_RE,function(m){return isValidFin(m)?st.register("FIN",m):m;});
+  r=r.replace(EMAIL_RE,function(m){return st.register("EMAIL",m);});
+  r=r.replace(PLATE_HYPHEN_RE,function(m,d,l){if(NON_PLATE_PREFIXES.has(d))return m;if(NON_PLATE_MIDDLE.has(l)&&d.length===1)return m;return st.register("KENNZEICHEN",m);});
+  r=r.replace(PLATE_SPACE_RE,function(m,d,l){if(NON_PLATE_PREFIXES.has(d)||NON_PLATE_MIDDLE.has(l))return m;return st.register("KENNZEICHEN",m);});
+  r=r.replace(PHONE_RE,function(m){return isValidPhone(m)?st.register("TELEFON",m):m;});
+  [NAME_LABEL_RE,NAME_INTRO_RE,NAME_SIGNOFF_RE,NAME_SALUTATION_RE].forEach(function(re){
+    r=r.replace(re,function(m,prefix,name){name=name.trim();if(!isValidName(name))return m;return prefix+st.register("NAME",name);});
+  });
+  return {masked:r,tokenMap:st.tokenMap};
+}
+function restoreText(masked,map){if(!masked||!map||!Object.keys(map).length)return masked;var r=masked;Object.keys(map).sort(function(a,b){return b.length-a.length;}).forEach(function(t){r=r.split(t).join(map[t]);});return r;}
+function summarizeTokenMap(map){var c={};Object.keys(map).forEach(function(t){var inner=t.replace(/^\[+|\]+$/g,"");var i=inner.lastIndexOf("_");var cat=i>=0?inner.slice(0,i):inner;c[cat]=(c[cat]||0)+1;});return c;}
+function findUnmaskedLeaks(masked,map){var l=[];Object.keys(map).forEach(function(t){var o=map[t];if(o&&masked.indexOf(o)>=0)l.push(o);});return l;}
+
+/* ===== triage.py (1:1 Port) ===== */
+var PROVIDER="Lokal (Regelbasiert · 0 externe Aufrufe)";
+function draftInquiryReply(o){
+  var greeting=o.hasName?"Guten Tag [NAME_1],":"Guten Tag,";
+  var pn=o.hasPlate?" (Fahrzeug [KENNZEICHEN_1])":"";var op;
+  if(o.category==="Warnleuchte / Panne (Dringend)")op="vielen Dank für Ihre Nachricht"+pn+". Da bei Ihrem Fahrzeug eine Warnmeldung bzw. ein akutes Problem vorliegt, priorisieren wir Ihre Anfrage. Bitte fahren Sie bei rot leuchtenden Warnlampen oder auffälligen Brems-/Motorgeräuschen vorsichtshalber nicht weiter, sondern rufen Sie uns direkt an, damit wir eine schnelle Prüfung oder Einschleppung koordinieren können.";
+  else if(o.category==="Unfall / Karosserie")op="vielen Dank für Ihre Anfrage"+pn+". Wir schauen uns den Schaden gerne kurzfristig vor Ort an und erstellen Ihnen eine transparente Einschätzung für die Instandsetzung (auf Wunsch auch für Ihre Versicherung).";
+  else if(o.category==="HU / AU")op="vielen Dank für Ihre Anfrage zur Haupt- und Abgasuntersuchung (HU/AU)"+pn+". Gerne prüfen wir das Fahrzeug vorab kurz durch und vereinbaren einen passenden Prüftermin.";
+  else if(o.category==="Reifen / Räder")op="vielen Dank für Ihre Anfrage rund um Reifen & Räder"+pn+". Gerne planen wir den Wechsel bzw. die Prüfung kurzfristig für Sie ein.";
+  else if(o.category==="Inspektion / Wartung")op="vielen Dank für Ihre Anfrage zur Inspektion bzw. Wartung"+pn+". Wir erstellen Ihnen gerne ein faires Angebot nach Herstellervorgaben und finden einen passenden Termin.";
+  else op="vielen Dank für Ihre Nachricht"+pn+". Wir kümmern uns gerne um Ihr Anliegen und melden uns schnellstmöglich mit einem konkreten Terminvorschlag.";
+  var mb=o.missing.length?"\n\nDamit wir Ihr Anliegen direkt ohne Rückfragen vorbereiten können, senden Sie uns bitte noch kurz folgende Angaben:\n"+o.missing.map(function(x){return "- "+x;}).join("\n"):"\n\nIhre Angaben sind bereits vollständig – wir prüfen aktuell unsere Werkstattkapazitäten und melden uns kurzfristig mit einem konkreten Terminvorschlag.";
+  return greeting+"\n\n"+op+mb+"\n\nMit freundlichen Grüßen\nIhr Team von "+o.workshop;
+}
+function draftReviewReply(cat,ws){
+  if(cat==="Lob")return "Guten Tag,\n\nvielen Dank für Ihre tolle Bewertung und Ihr Vertrauen in unsere Werkstatt! Es freut unser gesamtes Team sehr, dass Sie mit unserer Arbeit zufrieden waren. Wir wünschen Ihnen allzeit gute und sichere Fahrt – bis zum nächsten Mal!\n\nHerzliche Grüße\nIhr Team von "+ws;
+  if(cat==="Preis-Kritik")return "Guten Tag,\n\nvielen Dank für Ihre offene Rückmeldung. Transparenz bei Arbeitszeit, Ersatzteilen und Rechnungsposten ist uns sehr wichtig – deshalb bedauern wir, dass der Preis für Sie nicht wie erwartet nachvollziehbar war. Da wir aus Datenschutzgründen öffentlich keine Auftragsdetails besprechen können, melden Sie sich gerne telefonisch oder persönlich bei uns in der Werkstatt, damit wir die Positionen gemeinsam in Ruhe durchgehen können.\n\nFreundliche Grüße\nIhr Team von "+ws;
+  if(cat==="Wartezeit")return "Guten Tag,\n\nvielen Dank für Ihr Feedback. Wir bedauern sehr, dass es bei Ihrem Besuch bzw. der Terminabwicklung zu einer längeren Wartezeit gekommen ist – das entspricht nicht unserem Anspruch an eine verlässliche Planung. Wir nehmen Ihren Hinweis direkt mit in unsere Ablaufplanung und freuen uns, wenn Sie uns beim nächsten Mal erneut die Chance geben.\n\nFreundliche Grüße\nIhr Team von "+ws;
+  return "Guten Tag,\n\nvielen Dank für Ihre Rückmeldung. Es tut uns leid zu hören, dass Sie mit dem Ablauf nicht zufrieden waren. Wir nehmen solche Hinweise sehr ernst und möchten den Vorgang gerne sachlich und vollständig mit Ihnen prüfen. Da wir aus Datenschutzgründen online keine individuellen Fahrzeug- oder Auftragsdaten erörtern, bitten wir Sie, sich kurz telefonisch oder direkt vor Ort bei unserer Werkstattleitung zu melden, damit wir gemeinsam eine gute Lösung finden können.\n\nFreundliche Grüße\nIhr Team von "+ws;
+}
+var INQUIRY_RULES=[
+ ["Warnleuchte / Panne (Dringend)",["motorkontrollleuchte","warnleuchte","warnlampe","panne","springt nicht an","nicht anspringt","abgeschleppt","abschlepp","notlauf","qualm"," rauch "," raucht ","rauch aus","ölverlust","oelverlust","bremse fällt aus","bremskraft","liegen geblieben","rot leuchtet","batterie tot","überhitzt","ueberhitzt","kühlwasser","kuehlwasser"]],
+ ["Unfall / Karosserie",["unfall","delle","kratzer","stoßstange","stossstange","kotflügel","kotfluegel","karosserie","lackier","lackschaden","wildschaden","parkrempler","gutachten","versicherung","steinschlag","windschutzscheibe","blechschaden","aufgefahren"]],
+ ["HU / AU",["hu/au","hu / au","hauptuntersuchung","abgasuntersuchung","tüv","tuev","dekra","plakette"," hu "," au "]],
+ ["Reifen / Räder",["reifen","räder","raeder","radwechsel","reifenwechsel","winterreifen","sommerreifen","allwetter","ganzjahres","wuchten","auswuchten","einlagern","plattfuß","plattfuss","reifendruck","felge"]],
+ ["Inspektion / Wartung",["inspektion","ölwechsel","oelwechsel","wartung","service","zahnriemen","bremsen","bremsbeläge","bremsscheiben","klimaservice","klimaanlage","filter","zündkerzen","zuendkerzen","jahrescheck","durchsicht","kupplung"]]
+];
+var URGENT_KW=["dringend","sofort","heute noch","nicht fahrbereit","akut","notfall","so schnell wie möglich","rot leuchtet","steht auf","abgeschleppt","panne","springt nicht an"];
+var MEDIUM_KW=["diese woche","zeitnah","abgelaufen","überfällig","ueberfaellig","unfall","schaden","versicherung","morgen"];
+var CAR_BRANDS_RE=new RegExp(WB+"(?:vw|volkswagen|golf|passat|polo|tiguan|touran|audi|a[1-8]|q[2-8]|bmw|mercedes|benz|opel|corsa|astra|insignia|ford|fiesta|focus|kuga|skoda|octavia|fabia|seat|leon|ibiza|toyota|yaris|corolla|hyundai|kia|renault|clio|megane|peugeot|citroen|fiat|dacia|volvo|mazda|nissan|mini|smart|suzuki|honda|tesla|porsche|cupra)"+WE,"iu");
+var YEAR_RE=new RegExp(WB+"(?:199\\d|20[0-2]\\d)"+WE,"u");
+var HSN_TSN_RE=new RegExp(WB+"(?:hsn|tsn|schlüsselnummer|schluesselnummer)"+WE,"iu");
+var KM_RE=new RegExp(WB+"\\d{1,3}(?:[.,]\\d{3})?\\s*(?:km|tkm|tausend\\s*km)"+WE,"iu");
+// Python: \b(?:...|\d{1,2}\.\d{1,2}\.)\b – Endgrenze nach "." verlangt folgendes Wortzeichen
+var TIMING_RE=new RegExp(WB+"(?:(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|morgen|übermorgen|heute|nächste woche|diese woche|vormittag|nachmittag|uhr)"+WE+"|\\d{1,2}\\.\\d{1,2}\\.(?=[\\p{L}\\p{N}_]))","iu");
+function classifyInquiry(m){var l=" "+m.toLowerCase()+" ";for(var i=0;i<INQUIRY_RULES.length;i++){if(INQUIRY_RULES[i][1].some(function(k){return l.indexOf(k)>=0;}))return INQUIRY_RULES[i][0];}return "Sonstiges";}
+function determineUrgency(m,cat){var l=m.toLowerCase();if(cat==="Warnleuchte / Panne (Dringend)")return "Hoch";if(URGENT_KW.some(function(k){return l.indexOf(k)>=0;}))return "Hoch";if(cat==="Unfall / Karosserie"||MEDIUM_KW.some(function(k){return l.indexOf(k)>=0;}))return "Mittel";return "Normal";}
+function extractMissingInfo(m,cat){var mi=[];var hb=CAR_BRANDS_RE.test(m),hy=YEAR_RE.test(m);
+  if(!(hb&&hy)){if(!hb&&!hy)mi.push("Fahrzeugmodell und Baujahr / Erstzulassung");else if(!hb)mi.push("Fahrzeugmodell / Marke");else mi.push("Baujahr bzw. Erstzulassung (EZ)");}
+  if(["Inspektion / Wartung","HU / AU","Reifen / Räder","Warnleuchte / Panne (Dringend)"].indexOf(cat)>=0){if(!HSN_TSN_RE.test(m)&&m.indexOf("[FIN_")<0)mi.push("HSN / TSN (Schlüsselnummern zu 2.1 & 2.2 im Fahrzeugschein)");}
+  if(["Inspektion / Wartung","Warnleuchte / Panne (Dringend)"].indexOf(cat)>=0){if(!KM_RE.test(m))mi.push("Aktueller Kilometerstand");}
+  if(!TIMING_RE.test(m))mi.push("Ihr Wunschtermin bzw. mögliche Zeitfenster");
+  if(m.indexOf("[TELEFON_")<0&&m.indexOf("[EMAIL_")<0)mi.push("Eine Rückrufnummer für kurze Rückfragen");
+  return mi;}
+function classifyReview(m,rating){var l=m.toLowerCase();
+  var c=["schaden","kratzer","defekt","kaputt","pfusch","reklama","nachbesser","nicht behoben","geräusch","geraeusch","fehler","anwalt","gutachter","unverschämt","unfreundlich","nie wieder"];
+  var p=["teuer","preis","rechnung","abgezock","abzocke","überteuert","ueberteuert","wucher","mehr berechnet","kostenvoranschlag","kosten"];
+  var w=["gewartet","wartezeit","zu lange","verspät","verspaet","termin nicht","tage gedauert","unpünktlich","langsam","rückruf"];
+  var has=function(a){return a.some(function(k){return l.indexOf(k)>=0;});};
+  if(rating>=4&&!has(c))return "Lob";if(has(c))return "Reklamation / Schaden";if(has(p))return "Preis-Kritik";if(has(w))return "Wartezeit";return rating>=4?"Lob":"Reklamation / Schaden";}
+function analyzeCustomerInquiry(text,ws){ws=ws||"KFZ-Meisterbetrieb Muster";var mk=maskText(text),m=mk.masked,map=mk.tokenMap;
+  var cat=classifyInquiry(m),urg=determineUrgency(m,cat),mi=extractMissingInfo(m,cat);
+  var dm=draftInquiryReply({category:cat,urgency:urg,missing:mi,workshop:ws,hasName:m.indexOf("[NAME_1]")>=0,hasPlate:m.indexOf("[KENNZEICHEN_1]")>=0});
+  return {stage:"Stufe 2: KFZ-Kundenanfragen-Triage",original_text:text,masked_text:m,token_map:map,masking_summary:summarizeTokenMap(map),leaks_detected:findUnmaskedLeaks(m,map),category:cat,urgency:urg,missing_info:mi,draft_reply_masked:dm,draft_reply_restored:restoreText(dm,map),adapter:PROVIDER,review_required:true,auto_send:false};}
+function analyzeGoogleReview(text,rating,name,ws){ws=ws||"KFZ-Meisterbetrieb Muster";var r=Math.max(1,Math.min(5,parseInt(rating,10)||5));name=(name||"").trim();
+  var comb=name?"Name: "+name+"\n"+text:text;var mk=maskText(comb),m=mk.masked,map=mk.tokenMap;var cat=classifyReview(m,r),risk;
+  if(cat==="Reklamation / Schaden"||r<=2)risk="Prüfhinweis: Kein Schuldeingeständnis, keine Auftragsdaten öffentlich nennen.";
+  else if(cat==="Preis-Kritik"||cat==="Wartezeit")risk="Prüfhinweis: Ruhig & transparent reagieren, Details nur telefonisch/vor Ort klären.";
+  else risk="Prüfhinweis: Persönlich bedanken, ohne interne Kundendaten zu veröffentlichen.";
+  return {stage:"Stufe 1: Google-Bewertungs-Antwort",rating:r,original_text:comb,masked_text:m,token_map:map,masking_summary:summarizeTokenMap(map),leaks_detected:findUnmaskedLeaks(m,map),review_category:cat,risk_hint:risk,draft_reply:draftReviewReply(cat,ws),adapter:PROVIDER,review_required:true,auto_send:false};}
+
+/* ===== Demo-Daten (server.py) ===== */
+var DEMO_INQUIRIES=[
+ {id:"demo_warnleuchte",label:"VIE-LS 204 · Warnleuchte (Dringend)",text:"Hallo, hier ist Max Mustermann aus Willich-Neersen. Bei meinem VW Golf 7 (VIE-LS 204, FIN WVWZZZ1KZAW123456) leuchtet seit heute Morgen die Motorkontrollleuchte gelb und der Wagen ruckelt leicht. Kann ich heute noch dringend vorbeikommen? Erreichbar unter 0171 4829103 oder max.mustermann@beispiel-mail.de. Falls Sie eine Anzahlung brauchen, meine IBAN ist DE89 3704 0044 0532 0130 00. Viele Grüße, Max Mustermann"},
+ {id:"demo_inspektion",label:"KR-MK 88E · Inspektion + Ölwechsel",text:"Guten Tag,\n\nich bräuchte bitte ein Angebot für die große Inspektion inkl. Ölwechsel für meinen BMW 320e (Baujahr 2022, ca. 48.500 km, Kennzeichen KR-MK 88E). HSN/TSN habe ich gerade nicht zur Hand. Zeitlich wäre mir nächste Woche vormittags recht.\n\nMit freundlichen Grüßen\nAnna Schmidt\nTel: 02154/891234"},
+ {id:"demo_unfall",label:"MG-TF 412 · Parkrempler / Karosserie",text:"Name: Thomas Weber\nKontakt: +49 152 33445566 / t.weber@nrw-handwerk.de\n\nHallo liebes Werkstatt-Team, mir ist gestern jemand auf dem Supermarkt-Parkplatz hinten links an die Stoßstange gefahren (Audi A4, Kennzeichen MG-TF 412). Deutliche Delle und Kratzer im Lack. Können Sie das für die Versicherung begutachten und instand setzen?"},
+ {id:"demo_huau",label:"VIE AN 77H · HU / AU + Reifen",text:"Guten Tag, mein Mercedes 190E (EZ 1992, Kennzeichen VIE AN 77H) muss diesen Monat zur HU/AU (TÜV). Außerdem müssten die Sommerreifen aufgezogen werden. Haben Sie am Donnerstag oder Freitag noch einen Termin frei?\nLG Klaus-Dieter Müller (02156-774120)"}
+];
+var DEMO_REVIEWS=[
+ {id:"rev_lob",label:"5★ Lob (Stammkunde)",rating:5,reviewer_name:"Stefan Berger",text:"Super freie Werkstatt in Willich! Mein VW Passat (VIE-SB 401) wurde schnell und fair repariert, alles wurde vorher transparent erklärt. Gerne wieder!"},
+ {id:"rev_preis",label:"2★ Preis-Kritik",rating:2,reviewer_name:"Julia Becker",text:"Die Arbeit war in Ordnung, aber die Rechnung war am Ende deutlich höher als gedacht. Für einen normalen Bremsenwechsel finde ich den Preis ziemlich teuer."},
+ {id:"rev_wartezeit",label:"3★ Wartezeit",rating:3,reviewer_name:"Markus Hoffmann",text:"Freundliches Team, aber ich habe trotz Termin fast 45 Minuten bei der Abgabe gewartet und auf den versprochenen Rückruf musste ich auch bis zum nächsten Tag warten."},
+ {id:"rev_reklamation",label:"1★ Reklamation / Schaden",rating:1,reviewer_name:"Peter Klein",text:"Nach dem Werkstattbesuch macht die Vorderachse immer noch Geräusche und am Kotflügel war ein neuer Kratzer. Problem wurde nicht behoben, sehr enttäuschend!"}
+];
+
+/* ===== UI ===== */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function hlTokens(s){return esc(s).replace(/\[[A-Z]+_\d+\]/g,function(t){return '<span class="tok">'+t+'</span>';});}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},2200);}
+function fallbackCopy(text){var ta=$("copyFallback");ta.value=text;ta.removeAttribute("readonly");ta.focus();ta.select();try{ta.setSelectionRange(0,text.length);}catch(e){}var ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}ta.setAttribute("readonly","");ta.blur();return ok;}
+function copyText(text){
+  var done=function(ok){toast(ok?"✓ Antwort kopiert":"Bitte Text lange drücken und kopieren");};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallbackCopy(text));});}
+  else done(fallbackCopy(text));
+}
+function summaryPills(el,sum){el.innerHTML=Object.keys(sum).length?Object.keys(sum).map(function(k){return '<span class="pill">'+esc(k)+': '+sum[k]+'</span>';}).join(""):'<span class="pill">Keine personenbezogenen Daten erkannt</span>';}
+var lastInq=null,lastRev=null,rating=5;
+DEMO_INQUIRIES.forEach(function(d,i){var o=document.createElement("option");o.value=String(i);o.textContent=d.label;$("inqDemo").appendChild(o);});
+var oc=document.createElement("option");oc.value="custom";oc.textContent="✎ Eigene Eingabe";$("inqDemo").appendChild(oc);
+DEMO_REVIEWS.forEach(function(d,i){var o=document.createElement("option");o.value=String(i);o.textContent=d.label;$("revDemo").appendChild(o);});
+function loadInq(){var v=$("inqDemo").value;$("inqText").value=v==="custom"?"":DEMO_INQUIRIES[+v].text;$("inqOut").classList.add("hidden");}
+function renderStars(){$("stars").innerHTML="";for(var i=1;i<=5;i++){(function(n){var b=document.createElement("button");b.type="button";b.textContent="★";b.setAttribute("aria-label",n+" Sterne");if(n<=rating)b.className="on";b.onclick=function(){rating=n;renderStars();};$("stars").appendChild(b);})(i);}}
+function loadRev(){var d=DEMO_REVIEWS[+$("revDemo").value];rating=d.rating;$("revName").value=d.reviewer_name;$("revText").value=d.text;renderStars();$("revOut").classList.add("hidden");}
+$("inqDemo").onchange=loadInq;$("revDemo").onchange=loadRev;
+$("inqClear").onclick=function(){$("inqDemo").value="custom";$("inqText").value="";$("inqOut").classList.add("hidden");$("inqText").focus();};
+$("inqRun").onclick=function(){var txt=$("inqText").value.trim();if(!txt){toast("Bitte einen Anfragetext eingeben.");return;}
+  var r=analyzeCustomerInquiry(txt,$("workshop").value.trim()||"KFZ-Meisterbetrieb Muster");lastInq=r;
+  $("inqCat").textContent=r.category;$("inqUrg").textContent="Dringlichkeit: "+r.urgency;$("inqUrg").className="pill u-"+r.urgency;
+  $("inqMissing").innerHTML=r.missing_info.length?r.missing_info.map(function(x){return "<li>"+esc(x)+"</li>";}).join(""):'<li class="ok">Alle Angaben vollständig</li>';
+  summaryPills($("inqSummary"),r.masking_summary);$("inqMasked").innerHTML=hlTokens(r.masked_text);
+  $("inqLeak").innerHTML=r.leaks_detected.length?'<span class="warn">Achtung: '+r.leaks_detected.length+' Wert(e) noch sichtbar</span>':'<span class="ok">✓ Leak-Check bestanden – keine Originalwerte im maskierten Text</span>';
+  var keys=Object.keys(r.token_map);$("inqMap").innerHTML=keys.length?keys.map(function(k){return "<tr><td>"+esc(k)+"</td><td>"+esc(r.token_map[k])+"</td></tr>";}).join(""):"<tr><td>–</td><td>Keine Daten maskiert</td></tr>";
+  $("inqDraftMasked").innerHTML=hlTokens(r.draft_reply_masked);$("inqDraft").textContent=r.draft_reply_restored;
+  $("inqOut").classList.remove("hidden");$("inqOut").scrollIntoView({behavior:"smooth",block:"start"});};
+$("revRun").onclick=function(){var txt=$("revText").value.trim();if(!txt){toast("Bitte einen Bewertungstext eingeben.");return;}
+  var r=analyzeGoogleReview(txt,rating,$("revName").value,$("workshop").value.trim()||"KFZ-Meisterbetrieb Muster");lastRev=r;
+  $("revCat").textContent=r.review_category;$("revStars").textContent=r.rating+" ★";$("revRisk").textContent=r.risk_hint;
+  $("revMasked").innerHTML=hlTokens(r.masked_text);summaryPills($("revSummary"),r.masking_summary);$("revDraft").textContent=r.draft_reply;
+  $("revOut").classList.remove("hidden");$("revOut").scrollIntoView({behavior:"smooth",block:"start"});};
+$("inqCopy").onclick=function(){if(lastInq)copyText(lastInq.draft_reply_restored);};
+$("revCopy").onclick=function(){if(lastRev)copyText(lastRev.draft_reply);};
+function tab(w){var inq=w==="inq";$("tabInq").classList.toggle("active",inq);$("tabRev").classList.toggle("active",!inq);$("secInq").classList.toggle("hidden",!inq);$("secRev").classList.toggle("hidden",inq);window.scrollTo(0,0);}
+$("tabInq").onclick=function(){tab("inq");};$("tabRev").onclick=function(){tab("rev");};
+loadInq();loadRev();
+window.KFZ={maskText:maskText,restoreText:restoreText,analyzeCustomerInquiry:analyzeCustomerInquiry,analyzeGoogleReview:analyzeGoogleReview,DEMO_INQUIRIES:DEMO_INQUIRIES,DEMO_REVIEWS:DEMO_REVIEWS};
+</script>
+</body>
+</html>
