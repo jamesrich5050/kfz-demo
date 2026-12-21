@@ -6,143 +6,405 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="KFZ-Assistent">
+<meta name="apple-mobile-web-app-title" content="KFZ-Demo">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#14213d">
-<title>KFZ-Assistent · DSGVO-Demo</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<title>KFZ-Werkstatt-Assistent · Live-Demo v2</title>
 <style>
-:root{--navy:#14213d;--anth:#2b2f36;--orange:#f28c28;--green:#1f9d55;--bg:#eef1f6;--card:#fff;--muted:#5b6472;--line:#dde2ea;--red:#d64545}
-*{box-sizing:border-box}
+:root{--navy:#14213d;--navy2:#1e3058;--anth:#262b33;--orange:#f28c28;--orange-d:#d97415;--green:#198754;--green-bg:#e8f6ee;--bg:#eef2f7;--card:#ffffff;--muted:#5b6472;--line:#dbe2ec;--red:#c93b3b;--red-bg:#fdecec;--blue:#1d5fa7;--blue-bg:#eaf2fc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--anth);-webkit-text-size-adjust:100%;line-height:1.45}
-header{background:linear-gradient(135deg,var(--navy),#22335c);color:#fff;padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 16px calc(16px + env(safe-area-inset-left))}
-header h1{margin:0;font-size:21px;letter-spacing:-.2px}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--anth);-webkit-text-size-adjust:100%;line-height:1.45;font-size:15px}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 14px calc(16px + env(safe-area-inset-left))}
+.hdr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+header h1{margin:0;font-size:20px;letter-spacing:-.2px;line-height:1.2}
 header h1 span{color:var(--orange)}
-header p{margin:4px 0 10px;font-size:14px;opacity:.85}
-.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(31,157,85,.18);border:1px solid #3fcf7f;color:#c9f5da;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
-.dot{width:8px;height:8px;border-radius:50%;background:#3fcf7f;flex:none}
-nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:8px calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left));background:var(--navy)}
-nav button{flex:1;min-height:48px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#dfe5f1;font-size:14px;font-weight:600;padding:6px 8px;line-height:1.2}
-nav button.active{background:var(--orange);color:#fff}
-main{padding:14px calc(12px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));max-width:720px;margin:0 auto}
-.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(20,33,61,.08);border:1px solid var(--line);min-width:0}
-.card h2{margin:0 0 10px;font-size:17px;color:var(--navy)}
-.card h3{margin:14px 0 6px;font-size:14px;color:var(--navy);text-transform:uppercase;letter-spacing:.4px}
-label{display:block;font-size:14px;font-weight:600;margin:10px 0 6px;color:var(--navy)}
-select,textarea,input{width:100%;font-size:16px;font-family:inherit;border:1px solid #c8cfdb;border-radius:12px;padding:12px;background:#fbfcfe;color:var(--anth);min-height:48px;-webkit-appearance:none;appearance:none}
-textarea{min-height:170px;resize:vertical}
-select{background-image:linear-gradient(45deg,transparent 50%,#5b6472 50%),linear-gradient(135deg,#5b6472 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 12px) 21px;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
-.btn{display:block;width:100%;min-height:50px;border:0;border-radius:14px;font-size:16px;font-weight:700;margin-top:12px;padding:12px}
+header p{margin:4px 0 10px;font-size:13px;opacity:.88}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(25,135,84,.22);border:1px solid #45d186;color:#d6fae6;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;background:#45d186;flex:none}
+.ws-bar{margin-top:10px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:10px;padding:6px 10px}
+.ws-bar label{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#dfe7f5;opacity:.95;margin:0;white-space:nowrap}
+.ws-bar input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font-size:16px;font-weight:600;padding:2px 4px;outline:none}
+nav{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left));background:var(--navy);box-shadow:0 2px 8px rgba(20,33,61,.18)}
+nav button{min-height:48px;border:0;border-radius:11px;background:rgba(255,255,255,.09);color:#dce3f0;font-size:12.5px;font-weight:700;padding:6px 4px;line-height:1.2;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button .tag{font-size:10px;font-weight:600;opacity:.78;text-transform:uppercase;letter-spacing:.3px}
+nav button.active{background:var(--orange);color:#fff;box-shadow:0 2px 6px rgba(242,140,40,.35)}
+nav button.active .tag{opacity:.95}
+main{padding:12px calc(12px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));max-width:680px;margin:0 auto}
+.card{background:var(--card);border-radius:15px;padding:15px;margin-bottom:12px;box-shadow:0 1px 4px rgba(20,33,61,.07);border:1px solid var(--line);min-width:0}
+.card h2{margin:0 0 8px;font-size:16.5px;color:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card h3{margin:12px 0 6px;font-size:12.5px;color:var(--navy);text-transform:uppercase;letter-spacing:.45px}
+.step-pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--blue-bg);color:var(--blue)}
+.step-pill.s1{background:#fff3e5;color:#b85a00}
+.step-pill.s2{background:#eaf2fc;color:var(--navy)}
+label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin:10px 0 4px}
+input[type=file],input[type=text],input[type=tel],input[type=email],input[type=url],select,textarea{width:100%;max-width:100%;font-family:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #cbd4e1;border-radius:10px;background:#fafbfd;color:var(--anth);outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--orange);background:#fff}
+textarea{min-height:92px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:360px){.row2{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{border:1px solid #cbd4e1;background:#f4f7fb;color:var(--navy);border-radius:999px;padding:7px 11px;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
+.chip.active,.chip:active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn{width:100%;min-height:46px;border:0;border-radius:11px;font-size:15px;font-weight:700;cursor:pointer;padding:11px 14px;margin-top:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn-primary{background:var(--orange);color:#fff}
+.btn-primary:active{background:var(--orange-d)}
+.btn-navy{background:var(--navy);color:#fff}
 .btn-green{background:var(--green);color:#fff}
-.btn-ghost{background:#e7ebf2;color:var(--navy)}
-.row{display:flex;gap:8px}.row .btn{flex:1}
+.btn-outline{background:#fff;color:var(--navy);border:1.5px solid #cbd4e1}
+.btn-sm{min-height:38px;font-size:13.5px;padding:8px 12px;margin-top:8px}
+.note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
 .hidden{display:none!important}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{display:inline-block;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;background:#e7ebf2;color:var(--navy)}
-.u-Hoch{background:#fde2e2;color:var(--red)}.u-Mittel{background:#fff0dc;color:#b8621a}.u-Normal{background:#dcf3e6;color:var(--green)}
-.box{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;background:#f5f7fb;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px}
-.box.draft{background:#f1fbf5;border-color:#bfe7cf}
-.tok{background:#ffe7cc;color:#a24d00;border-radius:5px;padding:0 3px;font-weight:700}
-ul.missing{margin:0;padding-left:20px}ul.missing li{margin:4px 0}
-table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
-td{border-bottom:1px solid var(--line);padding:8px 4px;vertical-align:top;overflow-wrap:anywhere}
-td:first-child{width:46%;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#a24d00}
-.note{font-size:13px;color:var(--muted);margin-top:8px}
-.ok{color:var(--green);font-weight:700}.warn{color:var(--red);font-weight:700}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--anth);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
-.toast.show{opacity:1}
-.stars{display:flex;gap:6px}.stars button{flex:1;min-height:48px;border-radius:12px;border:1px solid #c8cfdb;background:#fbfcfe;font-size:20px;color:#c2c8d2}
-.stars button.on{color:var(--orange);border-color:var(--orange);background:#fff6ec}
-footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 16px 24px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#eef2f7;color:var(--navy)}
+.pill.urgent{background:var(--red-bg);color:var(--red)}
+.pill.ok{background:var(--green-bg);color:var(--green)}
+.pill.orange{background:#fff3e5;color:#b85a00}
+.box{background:#f7f9fc;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.box.draft{background:#fffdf9;border-color:#f2d1ad}
+.tok{background:#fff0db;color:#9a4c00;font-weight:700;padding:1px 4px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.sms-wrap{background:#e9edf3;border-radius:14px;padding:12px;margin-top:8px}
+.sms-meta{font-size:11.5px;color:var(--muted);text-align:center;margin-bottom:8px;font-weight:600}
+.sms-bubble{background:#198754;color:#fff;border-radius:16px 16px 4px 16px;padding:11px 13px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word;box-shadow:0 2px 6px rgba(25,135,84,.22)}
+.sms-bubble.wa{background:#dcf8c6;color:#1b2a1e;border:1px solid #c3e8a8;border-radius:16px 16px 4px 16px}
+.sms-bubble.in{background:#fff;color:var(--anth);border:1px solid var(--line);border-radius:16px 16px 16px 4px}
+.sms-link{display:inline-block;margin-top:6px;background:rgba(255,255,255,.2);padding:3px 8px;border-radius:6px;font-weight:700;text-decoration:underline;font-size:13px}
+.sms-bubble.wa .sms-link{background:rgba(25,135,84,.12);color:#0f5132}
+.call-alert{background:linear-gradient(135deg,#2a1618,#4a1e22);color:#fff;border-radius:13px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.call-alert strong{display:block;font-size:14.5px}
+.call-alert span{font-size:12.5px;opacity:.86}
+.call-badge{background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.order-card{border:2px solid var(--navy);border-radius:14px;overflow:hidden;background:#fff}
+.order-hdr{background:var(--navy);color:#fff;padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.order-hdr strong{font-size:14.5px}
+.order-body{padding:12px 13px}
+.kv{display:grid;grid-template-columns:112px 1fr;gap:6px 8px;font-size:13.5px;padding:5px 0;border-bottom:1px solid #edf1f6}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--muted);font-weight:600}
+.kv .v{color:var(--anth);font-weight:600;word-break:break-word}
+.upload-box{border:1.5px dashed #9fb0c7;border-radius:11px;padding:11px;background:#f7fafe;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
+.upload-box.done{border-style:solid;border-color:var(--green);background:var(--green-bg)}
+.upload-status{font-size:13px;font-weight:600;color:var(--navy)}
+.upload-box.done .upload-status{color:#115e38}
+.stars{display:flex;gap:6px;margin:6px 0}
+.star-btn{flex:1;min-height:42px;border:1.5px solid #cbd4e1;border-radius:10px;background:#fafbfd;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}
+.star-btn.on{background:#fff4e2;border-color:var(--orange);color:#c26400}
+table.map{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+table.map td{padding:6px 8px;border-bottom:1px solid var(--line);word-break:break-word}
+table.map td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:#9a4c00;width:44%}
+.ok{color:var(--green);font-weight:700;font-size:13px}
+.warn{color:var(--red);font-weight:700;font-size:13px}
+.subtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 10px}
+.subtabs button{min-height:42px;border:1.5px solid #cbd4e1;border-radius:10px;background:#f4f7fb;color:var(--navy);font-size:13px;font-weight:700;cursor:pointer;padding:6px 8px}
+.subtabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
+.seg button{min-height:40px;border:1.5px solid #cbd4e1;border-radius:10px;background:#fafbfd;color:var(--navy);font-size:13px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+details.bonus{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px 15px;margin-bottom:12px}
+details.bonus summary{font-weight:700;color:var(--navy);cursor:pointer;font-size:15px;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.bonus summary::-webkit-details-marker{display:none}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 14px 22px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
-  <meta name="apple-mobile-web-app-title" content="KFZ-Demo">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 </head>
 <body>
 <header>
-  <h1>KFZ-<span>Assistent</span> · Demo</h1>
-  <p>DSGVO-Filter, Triage &amp; Antwort-Entwürfe für Werkstätten</p>
-  <div class="badge" id="offlineBadge"><span class="dot"></span>Lokal &amp; 100 % offline · Kein automatischer Versand</div>
-</header>
-<nav>
-  <button id="tabInq" class="active" type="button">Kundenanfragen (Stufe 2)</button>
-  <button id="tabRev" type="button">Google-Bewertungen (Stufe 1)</button>
-</nav>
-<main>
-<section id="secInq">
-  <div class="card">
-    <h2>Kundenanfrage verarbeiten</h2>
-    <label for="inqDemo">Beispiel (Willich / Viersen)</label>
-    <select id="inqDemo"></select>
-    <label for="inqText">Anfragetext (E-Mail, WhatsApp, Kontaktformular)</label>
-    <textarea id="inqText" placeholder="Eigene Anfrage einfügen…"></textarea>
-    <label for="workshop">Werkstattname</label>
-    <input id="workshop" type="text" value="KFZ-Meisterbetrieb Muster">
-    <div class="row"><button class="btn btn-ghost" id="inqClear" type="button">Leeren</button><button class="btn btn-primary" id="inqRun" type="button">Verarbeiten</button></div>
+  <div class="hdr-top">
+    <div>
+      <h1>KFZ-Werkstatt-<span>Assistent</span></h1>
+      <p>Live-Demo · Auftrags-Retter, Bewertungs-Turbo &amp; DSGVO-Triage</p>
+    </div>
   </div>
-  <div id="inqOut" class="hidden">
-    <div class="card">
-      <h2>Triage</h2>
-      <div class="pills"><span class="pill" id="inqCat"></span><span class="pill" id="inqUrg"></span></div>
-      <h3>Fehlende Angaben</h3>
-      <ul class="missing" id="inqMissing"></ul>
+  <div class="badge"><span class="dot"></span>100 % lokal &amp; offline · DSGVO-geschützt</div>
+  <div class="ws-bar">
+    <label for="workshop">Betrieb:</label>
+    <input id="workshop" type="text" value="KFZ-Meisterbetrieb Muster · Willich" aria-label="Werkstattname">
+  </div>
+</header>
+
+<nav role="tablist" aria-label="Demo-Module">
+  <button id="tabCall" class="active" type="button" role="tab" aria-selected="true">
+    <span>Anruf-Retter</span>
+    <span class="tag">Stufe 1</span>
+  </button>
+  <button id="tabBoost" type="button" role="tab" aria-selected="false">
+    <span>Bewertungen</span>
+    <span class="tag">Stufe 1</span>
+  </button>
+  <button id="tabTriage" type="button" role="tab" aria-selected="false">
+    <span>DSGVO &amp; Follow-up</span>
+    <span class="tag">Stufe 2</span>
+  </button>
+</nav>
+
+<main>
+<!-- ==================== TAB 1: ANRUF-RETTER (STUFE 1) ==================== -->
+<section id="secCall">
+  <div class="card">
+    <h2>1. Verpasster Anruf unter der Bühne <span class="step-pill s1">Automatisch nach 15 Sek.</span></h2>
+    <p class="note" style="margin-top:0">Wähle ein Praxisbeispiel aus Willich/Viersen und simuliere, was passiert, wenn niemand ans Telefon gehen kann:</p>
+    <div class="chips" id="callPresets"></div>
+    <div class="call-alert" id="callAlert">
+      <div>
+        <strong id="callCaller">0176 48291034 · Unbekannter Kunde</strong>
+        <span id="callContext">Meister steht unter der Hebebühne · Anruf nicht angenommen</span>
+      </div>
+      <span class="call-badge">Verpasst</span>
     </div>
-    <div class="card">
-      <h2>1 · DSGVO-Maskierung (lokal)</h2>
-      <div class="pills" id="inqSummary"></div>
-      <h3>Maskierter Text (geht an KI)</h3>
-      <div class="box" id="inqMasked"></div>
-      <div class="note" id="inqLeak"></div>
-      <h3>Platzhalter-Tabelle (bleibt auf dem Gerät)</h3>
-      <table id="inqMap"></table>
+    <button class="btn btn-primary" id="simCallBtn" type="button">Verpassten Anruf simulieren (15-Sek.-SMS)</button>
+
+    <div id="smsPreview" class="sms-wrap">
+      <div class="sms-meta">Automatische SMS an Anrufer · 15 Sek. nach verpasstem Anruf</div>
+      <div class="sms-bubble" id="smsText"></div>
     </div>
-    <div class="card">
-      <h2>2 · Antwort-Entwurf</h2>
-      <h3>Entwurf mit Platzhaltern</h3>
-      <div class="box" id="inqDraftMasked"></div>
-      <h3>Lokal wiederhergestellt</h3>
-      <div class="box draft" id="inqDraft"></div>
-      <button class="btn btn-green" id="inqCopy" type="button">Antwort kopieren</button>
-      <div class="note">Nur Entwurf – Meister prüft &amp; sendet selbst. Kein automatischer Versand.</div>
+  </div>
+
+  <div class="card">
+    <h2>2. Vorklärung durch den Kunden <span class="step-pill s1">Kein Rückfrage-Ping-Pong</span></h2>
+    <p class="note" style="margin-top:0">Der Kunde tippt auf den Link in der SMS und füllt in 30 Sekunden alles aus, was der Meister braucht:</p>
+
+    <div class="row2">
+      <div>
+        <label for="cName">Kundenname</label>
+        <input id="cName" type="text" placeholder="z. B. Thomas Berger">
+      </div>
+      <div>
+        <label for="cPhone">Rückrufnummer</label>
+        <input id="cPhone" type="tel" placeholder="z. B. 0176 48291034">
+      </div>
     </div>
+
+    <div class="row2">
+      <div>
+        <label for="cPlate">Kennzeichen / HSN-TSN</label>
+        <input id="cPlate" type="text" placeholder="z. B. VIE-TB 412 · 0603/BPE">
+      </div>
+      <div>
+        <label for="cCar">Fahrzeug</label>
+        <input id="cCar" type="text" placeholder="z. B. VW Golf 7 (2018)">
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label for="cCat">Anliegen</label>
+        <select id="cCat">
+          <option value="Bremsen / Fahrwerk">Bremsen / Fahrwerk</option>
+          <option value="HU / AU">HU / AU</option>
+          <option value="Inspektion / Wartung">Inspektion / Wartung</option>
+          <option value="Warnleuchte / Panne (Dringend)">Warnleuchte / Panne (Dringend)</option>
+          <option value="Reifen / Räder">Reifen / Räder</option>
+          <option value="Unfall / Karosserie">Unfall / Karosserie</option>
+        </select>
+      </div>
+      <div>
+        <label for="cTime">Wunschzeitraum</label>
+        <select id="cTime">
+          <option value="Schnellstmöglich (morgens)">Schnellstmöglich (morgens)</option>
+          <option value="Diese Woche vormittags">Diese Woche vormittags</option>
+          <option value="Diese Woche nachmittags">Diese Woche nachmittags</option>
+          <option value="Nächste Woche flexibel">Nächste Woche flexibel</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="cDesc">Kurzbeschreibung</label>
+    <textarea id="cDesc" style="min-height:68px" placeholder="Was ist aufgefallen?"></textarea>
+
+    <label>Fahrzeugschein-Foto (Zulassungsbescheinigung Teil I)</label>
+    <div class="upload-box" id="uploadBox">
+      <div class="upload-status" id="uploadStatus">Kein Foto angehängt</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="chip" id="demoPhotoBtn" type="button">Beispielfoto anhängen</button>
+        <label for="realFile" class="chip" style="margin:0;display:inline-flex;align-items:center">Eigenes Foto</label>
+        <input id="realFile" type="file" accept="image/*" class="hidden">
+      </div>
+    </div>
+
+    <button class="btn btn-navy" id="buildCardBtn" type="button">Fertige Auftrags-Karte für Meister erzeugen</button>
+  </div>
+
+  <div id="orderOut" class="card">
+    <h2>3. Fertige Auftrags-Karte im Posteingang <span class="step-pill ok">Sofort kalkulierbar</span></h2>
+    <div class="order-card">
+      <div class="order-hdr">
+        <strong id="ocTitle">Auftrags-Karte</strong>
+        <span class="pill urgent" id="ocPrio">Priorität</span>
+      </div>
+      <div class="order-body">
+        <div class="kv"><div class="k">Kunde</div><div class="v" id="ocName">–</div></div>
+        <div class="kv"><div class="k">Rückruf</div><div class="v" id="ocPhone">–</div></div>
+        <div class="kv"><div class="k">Fahrzeug</div><div class="v" id="ocCar">–</div></div>
+        <div class="kv"><div class="k">Kennz./HSN</div><div class="v" id="ocPlate">–</div></div>
+        <div class="kv"><div class="k">Fahrzeugschein</div><div class="v" id="ocDoc">–</div></div>
+        <div class="kv"><div class="k">Wunschtermin</div><div class="v" id="ocTime">–</div></div>
+        <div class="kv"><div class="k">Beschreibung</div><div class="v" id="ocDesc">–</div></div>
+        <div class="kv"><div class="k">Beispiel-Wert*</div><div class="v" id="ocValue">–</div></div>
+      </div>
+    </div>
+    <button class="btn btn-green" id="copyOrderBtn" type="button">Auftrags-Karte kopieren</button>
+    <p class="note">*Orientierungswert zur Veranschaulichung (keine verbindliche Kalkulation). Der Auftrag geht nicht an die nächste Werkstatt verloren.</p>
   </div>
 </section>
-<section id="secRev" class="hidden">
+
+<!-- ==================== TAB 2: BEWERTUNGS-TURBO (STUFE 1) ==================== -->
+<section id="secBoost" class="hidden">
   <div class="card">
-    <h2>Google-Bewertung beantworten</h2>
-    <label for="revDemo">Beispiel</label>
-    <select id="revDemo"></select>
-    <label>Sterne</label>
-    <div class="stars" id="stars"></div>
-    <label for="revName">Name des Bewerters</label>
-    <input id="revName" type="text">
-    <label for="revText">Bewertungstext</label>
-    <textarea id="revText"></textarea>
-    <button class="btn btn-primary" id="revRun" type="button">Antwort-Entwurf erstellen</button>
+    <h2>1-Klick Google-Bewertungs-Turbo <span class="step-pill s1">Direkt nach Übergabe</span></h2>
+    <p class="note" style="margin-top:0">Kunde holt sein Auto ab → Meister tippt 10 Sekunden Daten ein → Kunde bekommt sofort den direkten Google-Bewertungslink:</p>
+    <div class="chips" id="boostPresets"></div>
+
+    <div class="row2">
+      <div>
+        <label for="bName">Kundenname</label>
+        <input id="bName" type="text" value="Markus Schmitz">
+      </div>
+      <div>
+        <label for="bContact">Handynummer / E-Mail</label>
+        <input id="bContact" type="text" value="0172 9041182">
+      </div>
+    </div>
+
+    <label for="bService">Fahrzeug &amp; erledigte Leistung</label>
+    <input id="bService" type="text" value="VW Golf 7 · Bremsen vorne &amp; Inspektion">
+
+    <label>Versandkanal</label>
+    <div class="seg" id="bChannelSeg">
+      <button type="button" data-ch="SMS" class="active">SMS</button>
+      <button type="button" data-ch="WhatsApp">WhatsApp</button>
+      <button type="button" data-ch="E-Mail">E-Mail</button>
+    </div>
+
+    <label for="bLink">Direkter Google-Bewertungslink</label>
+    <input id="bLink" type="url" value="https://g.page/r/muster-werkstatt-willich/review">
+
+    <button class="btn btn-primary" id="genBoostBtn" type="button">Bewertungs-Nachricht erzeugen</button>
   </div>
-  <div id="revOut" class="hidden">
-    <div class="card">
-      <h2>Einordnung</h2>
-      <div class="pills"><span class="pill" id="revCat"></span><span class="pill" id="revStars"></span></div>
+
+  <div class="card" id="boostOut">
+    <h2>Versandfertige Nachricht <span class="step-pill ok" id="bChBadge">SMS</span></h2>
+    <div class="sms-wrap" style="margin-top:4px">
+      <div class="sms-meta" id="bSendMeta">Sofort nach Fahrzeugübergabe an 0172 9041182</div>
+      <div class="sms-bubble" id="bMsgBubble"></div>
+    </div>
+    <button class="btn btn-green" id="copyBoostBtn" type="button">Nachricht kopieren</button>
+
+    <h3>Automatische 3-Tage-Erinnerung (optional, 1× freundlich)</h3>
+    <div class="sms-wrap" style="margin-top:4px">
+      <div class="sms-meta">Nur falls nach 72 Std. noch nicht geklickt · danach stoppt das System</div>
+      <div class="sms-bubble in" id="bRemBubble"></div>
+    </div>
+    <p class="note">Vorteil: Mehr echte 5-Sterne-Bewertungen aus der Region schieben die Werkstatt bei Google Maps dauerhaft nach oben.</p>
+  </div>
+
+  <details class="bonus" id="bonusReview">
+    <summary>Bonus: Antwort-Entwurf auf eingehende Bewertung <span class="step-pill s1">Öffnen</span></summary>
+    <p class="note" style="margin-top:8px">In Stufe 1 als Bonus enthalten: DSGVO-sichere öffentliche Antwort-Entwürfe auf neue Google-Bewertungen.</p>
+    <div class="chips" id="revExamples"></div>
+    <label>Sterne-Bewertung</label>
+    <div class="stars" id="starRow">
+      <button type="button" class="star-btn" data-r="1">1 ★</button>
+      <button type="button" class="star-btn" data-r="2">2 ★</button>
+      <button type="button" class="star-btn" data-r="3">3 ★</button>
+      <button type="button" class="star-btn" data-r="4">4 ★</button>
+      <button type="button" class="star-btn on" data-r="5">5 ★</button>
+    </div>
+    <label for="revName">Anzeigename (optional)</label>
+    <input id="revName" type="text" placeholder="z. B. Thomas K.">
+    <label for="revText">Bewertungstext</label>
+    <textarea id="revText" placeholder="Google-Bewertung hier einfügen..."></textarea>
+    <button class="btn btn-navy" id="revRun" type="button">DSGVO-Antwort-Entwurf erstellen</button>
+    <div id="revOut" class="hidden" style="margin-top:10px">
+      <div class="pills"><span class="pill" id="revCat"></span><span class="pill orange" id="revStars"></span></div>
       <p class="note" id="revRisk"></p>
       <h3>Maskierter Text</h3>
       <div class="box" id="revMasked"></div>
-      <div class="pills" id="revSummary" style="margin-top:8px"></div>
-    </div>
-    <div class="card">
-      <h2>Öffentlicher Antwort-Entwurf</h2>
+      <h3>Öffentlicher Antwort-Entwurf</h3>
       <div class="box draft" id="revDraft"></div>
-      <button class="btn btn-green" id="revCopy" type="button">Antwort kopieren</button>
-      <div class="note">DSGVO-sicher: keine Namen, Kennzeichen oder Auftragsdaten öffentlich.</div>
+      <button class="btn btn-green btn-sm" id="revCopy" type="button">Antwort kopieren</button>
+    </div>
+  </details>
+</section>
+
+<!-- ==================== TAB 3: DSGVO-TRIAGE & FOLLOW-UP (STUFE 2) ==================== -->
+<section id="secTriage" class="hidden">
+  <div class="card">
+    <h2>Mehrkanal-Posteingang &amp; DSGVO-Filter <span class="step-pill s2">Stufe 2</span></h2>
+    <p class="note" style="margin-top:0">E-Mail, Website &amp; Formulare in einem Posteingang: Sensible Daten werden lokal maskiert, fehlende Angaben erkannt, Antwort vorbereitet.</p>
+    <div class="chips" id="inqExamples"></div>
+    <label for="inqText">Kundenanfrage (frei bearbeitbar)</label>
+    <textarea id="inqText" placeholder="Anfrage hier einfügen oder oben Beispiel wählen..."></textarea>
+    <button class="btn btn-primary" id="inqRun" type="button">DSGVO-Maskierung &amp; Triage starten</button>
+  </div>
+
+  <div id="inqOut" class="hidden">
+    <div class="card">
+      <h2>Triage &amp; Vollständigkeits-Check</h2>
+      <div class="pills">
+        <span class="pill" id="inqCat"></span>
+        <span class="pill" id="inqUrg"></span>
+      </div>
+      <h3>Fehlende Angaben</h3>
+      <div class="pills" id="inqMissing"></div>
+      <h3>Lokal maskierter Text (vor EU-KI-Verarbeitung)</h3>
+      <div class="box" id="inqMasked"></div>
+      <div id="inqLeak" style="margin-top:6px"></div>
+      <div class="pills" id="inqSummary" style="margin-top:6px"></div>
+      <h3>Maskierungs-Tabelle (verlässt das Gerät nicht)</h3>
+      <table class="map"><tbody id="inqMap"></tbody></table>
+    </div>
+
+    <div class="card">
+      <h2>Antwort-Entwurf (1-Klick-Freigabe durch Meister)</h2>
+      <div class="box draft" id="inqDraft"></div>
+      <button class="btn btn-green" id="inqCopy" type="button">Antwort-Entwurf kopieren</button>
+      <p class="note">Nichts geht unkontrolliert raus – der Meister prüft und gibt mit einem Klick frei.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Automatische Follow-ups <span class="step-pill s2">Stufe 2 Extras</span></h2>
+    <p class="note" style="margin-top:0">Schalte um, wie das System automatisch offene Kostenvoranschläge rettet und leere Hebebühnen verhindert:</p>
+    <div class="subtabs">
+      <button id="fuOfferBtn" class="active" type="button">48h-Angebot-Nachfassen</button>
+      <button id="fuRemindBtn" type="button">24h-Terminerinnerung</button>
+    </div>
+
+    <div id="fuOfferPane">
+      <div class="pills">
+        <span class="pill orange">Timer: 48 Std. nach Kostenvoranschlag</span>
+        <span class="pill ok">Rettet offene Aufträge</span>
+      </div>
+      <div class="sms-wrap">
+        <div class="sms-meta">Automatische Erinnerung · Angebot #KV-2026-184 (noch offen)</div>
+        <div class="sms-bubble in" id="fuOfferText"></div>
+      </div>
+      <button class="btn btn-outline btn-sm" id="copyFuOffer" type="button">Nachfass-Vorlage kopieren</button>
+    </div>
+
+    <div id="fuRemindPane" class="hidden">
+      <div class="pills">
+        <span class="pill orange">Timer: 24 Std. vor Werkstatttermin</span>
+        <span class="pill ok">Weniger No-Shows</span>
+      </div>
+      <div class="sms-wrap">
+        <div class="sms-meta">Automatische SMS am Vortag um 10:00 Uhr</div>
+        <div class="sms-bubble" id="fuRemindText"></div>
+      </div>
+      <button class="btn btn-outline btn-sm" id="copyFuRemind" type="button">Terminerinnerung kopieren</button>
     </div>
   </div>
 </section>
+
 <textarea id="copyFallback" readonly aria-hidden="true" style="position:fixed;top:0;left:-9999px;opacity:0;height:1px;width:1px;min-height:0;font-size:16px"></textarea>
 </main>
-<footer>Regelbasierter lokaler Modus · 0 externe Aufrufe · Demo-Daten fiktiv</footer>
+
+<footer>KFZ-Werkstatt-Assistent v2 · 100 % lokal &amp; offline · Demo-Daten fiktiv · Luis Somer (Willich)</footer>
 <div class="toast" id="toast"></div>
+
 <script>
 "use strict";
 /* ===== pii_masker.py (1:1 Port) ===== */
@@ -261,47 +523,388 @@ var DEMO_REVIEWS=[
  {id:"rev_reklamation",label:"1★ Reklamation / Schaden",rating:1,reviewer_name:"Peter Klein",text:"Nach dem Werkstattbesuch macht die Vorderachse immer noch Geräusche und am Kotflügel war ein neuer Kratzer. Problem wurde nicht behoben, sehr enttäuschend!"}
 ];
 
-/* ===== UI ===== */
-function $(id){return document.getElementById(id);}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
-function hlTokens(s){return esc(s).replace(/\[[A-Z]+_\d+\]/g,function(t){return '<span class="tok">'+t+'</span>';});}
-function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},2200);}
-function fallbackCopy(text){var ta=$("copyFallback");ta.value=text;ta.removeAttribute("readonly");ta.focus();ta.select();try{ta.setSelectionRange(0,text.length);}catch(e){}var ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}ta.setAttribute("readonly","");ta.blur();return ok;}
-function copyText(text){
-  var done=function(ok){toast(ok?"✓ Antwort kopiert":"Bitte Text lange drücken und kopieren");};
-  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallbackCopy(text));});}
-  else done(fallbackCopy(text));
+/* ===== Demo-Daten v2 (Anruf-Retter & Bewertungs-Turbo) ===== */
+var CALL_PRESETS = [
+  {
+    label: "Bremsen quietschen (Golf 7)",
+    caller: "0176 48291034 · Anrufer aus Willich",
+    context: "Meister steht unter der Hebebühne · Anruf nach 15 Sek. nicht angenommen",
+    name: "Thomas Berger",
+    phone: "0176 48291034",
+    plate: "VIE-TB 412 · HSN 0603 / TSN BPE",
+    car: "VW Golf 7 1.4 TSI (2018)",
+    cat: "Bremsen / Fahrwerk",
+    time: "Schnellstmöglich (morgens)",
+    desc: "Seit gestern quietschen die Bremsen vorne deutlich beim Abbremsen. Brauche kurzfristig Prüfung & Angebot.",
+    photo: true,
+    photoName: "fahrzeugschein_golf7_berger.jpg",
+    value: "ca. 380–550 € Umsatz (Beispiel Bremsen vorn)"
+  },
+  {
+    label: "HU/AU fällig (BMW 3er)",
+    caller: "0171 6520918 · Anrufer aus Anrath",
+    context: "Annahme besetzt · automatische SMS nach 15 Sek. ausgelöst",
+    name: "Sabine Kröger",
+    phone: "0171 6520918",
+    plate: "VIE-SK 882 · HSN 0005 / TSN CKU",
+    car: "BMW 320d Touring (2019)",
+    cat: "HU / AU",
+    time: "Diese Woche vormittags",
+    desc: "TÜV läuft diesen Monat ab, bitte Vorab-Check und HU/AU-Termin inkl. Ölwechsel.",
+    photo: true,
+    photoName: "schein_bmw320d_kroeger.jpg",
+    value: "ca. 320–480 € Umsatz (Beispiel HU/AU + Service)"
+  },
+  {
+    label: "Motorkontrollleuchte (Audi A3)",
+    caller: "0151 22984011 · Anrufer aus Schiefbahn",
+    context: "Mittagspause / Bühne voll · Kunde ruft sonst nächste Werkstatt an",
+    name: "Stefan Lindner",
+    phone: "0151 22984011",
+    plate: "VIE-SL 309 · HSN 0588 / TSN BAF",
+    car: "Audi A3 Sportback (2020)",
+    cat: "Warnleuchte / Panne (Dringend)",
+    time: "Schnellstmöglich (morgens)",
+    desc: "Gelbe Motorkontrollleuchte ist auf der A44 angegangen, Motor ruckelt leicht im Stand.",
+    photo: false,
+    photoName: "",
+    value: "ca. 250–650 € Umsatz (Beispiel Diagnose + Reparatur)"
+  }
+];
+
+var BOOST_PRESETS = [
+  { label: "Bremsen & Inspektion", name: "Markus Schmitz", contact: "0172 9041182", service: "VW Golf 7 · Bremsen vorne & Inspektion" },
+  { label: "HU/AU bestanden", name: "Julia Weber", contact: "0160 7731294", service: "Opel Corsa · HU/AU & Klimaservice" },
+  { label: "Reifenwechsel", name: "Peter Hofmann", contact: "p.hofmann@beispiel-mail.de", service: "Mercedes C-Klasse · Räderwechsel & Achsvermessung" }
+];
+
+/* ===== UI Helpers ===== */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function hlTokens(s){ return esc(s).replace(/\[[A-Z]+_\d+\]/g, function(m){ return '<span class="tok">'+m+'</span>'; }); }
+function wsName(){ return ($("workshop").value || "").trim() || "KFZ-Meisterbetrieb Muster · Willich"; }
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._tid); t._tid = setTimeout(function(){ t.classList.remove("show"); }, 2200);
 }
-function summaryPills(el,sum){el.innerHTML=Object.keys(sum).length?Object.keys(sum).map(function(k){return '<span class="pill">'+esc(k)+': '+sum[k]+'</span>';}).join(""):'<span class="pill">Keine personenbezogenen Daten erkannt</span>';}
-var lastInq=null,lastRev=null,rating=5;
-DEMO_INQUIRIES.forEach(function(d,i){var o=document.createElement("option");o.value=String(i);o.textContent=d.label;$("inqDemo").appendChild(o);});
-var oc=document.createElement("option");oc.value="custom";oc.textContent="✎ Eigene Eingabe";$("inqDemo").appendChild(oc);
-DEMO_REVIEWS.forEach(function(d,i){var o=document.createElement("option");o.value=String(i);o.textContent=d.label;$("revDemo").appendChild(o);});
-function loadInq(){var v=$("inqDemo").value;$("inqText").value=v==="custom"?"":DEMO_INQUIRIES[+v].text;$("inqOut").classList.add("hidden");}
-function renderStars(){$("stars").innerHTML="";for(var i=1;i<=5;i++){(function(n){var b=document.createElement("button");b.type="button";b.textContent="★";b.setAttribute("aria-label",n+" Sterne");if(n<=rating)b.className="on";b.onclick=function(){rating=n;renderStars();};$("stars").appendChild(b);})(i);}}
-function loadRev(){var d=DEMO_REVIEWS[+$("revDemo").value];rating=d.rating;$("revName").value=d.reviewer_name;$("revText").value=d.text;renderStars();$("revOut").classList.add("hidden");}
-$("inqDemo").onchange=loadInq;$("revDemo").onchange=loadRev;
-$("inqClear").onclick=function(){$("inqDemo").value="custom";$("inqText").value="";$("inqOut").classList.add("hidden");$("inqText").focus();};
-$("inqRun").onclick=function(){var txt=$("inqText").value.trim();if(!txt){toast("Bitte einen Anfragetext eingeben.");return;}
-  var r=analyzeCustomerInquiry(txt,$("workshop").value.trim()||"KFZ-Meisterbetrieb Muster");lastInq=r;
-  $("inqCat").textContent=r.category;$("inqUrg").textContent="Dringlichkeit: "+r.urgency;$("inqUrg").className="pill u-"+r.urgency;
-  $("inqMissing").innerHTML=r.missing_info.length?r.missing_info.map(function(x){return "<li>"+esc(x)+"</li>";}).join(""):'<li class="ok">Alle Angaben vollständig</li>';
-  summaryPills($("inqSummary"),r.masking_summary);$("inqMasked").innerHTML=hlTokens(r.masked_text);
-  $("inqLeak").innerHTML=r.leaks_detected.length?'<span class="warn">Achtung: '+r.leaks_detected.length+' Wert(e) noch sichtbar</span>':'<span class="ok">✓ Leak-Check bestanden – keine Originalwerte im maskierten Text</span>';
-  var keys=Object.keys(r.token_map);$("inqMap").innerHTML=keys.length?keys.map(function(k){return "<tr><td>"+esc(k)+"</td><td>"+esc(r.token_map[k])+"</td></tr>";}).join(""):"<tr><td>–</td><td>Keine Daten maskiert</td></tr>";
-  $("inqDraftMasked").innerHTML=hlTokens(r.draft_reply_masked);$("inqDraft").textContent=r.draft_reply_restored;
-  $("inqOut").classList.remove("hidden");$("inqOut").scrollIntoView({behavior:"smooth",block:"start"});};
-$("revRun").onclick=function(){var txt=$("revText").value.trim();if(!txt){toast("Bitte einen Bewertungstext eingeben.");return;}
-  var r=analyzeGoogleReview(txt,rating,$("revName").value,$("workshop").value.trim()||"KFZ-Meisterbetrieb Muster");lastRev=r;
-  $("revCat").textContent=r.review_category;$("revStars").textContent=r.rating+" ★";$("revRisk").textContent=r.risk_hint;
-  $("revMasked").innerHTML=hlTokens(r.masked_text);summaryPills($("revSummary"),r.masking_summary);$("revDraft").textContent=r.draft_reply;
-  $("revOut").classList.remove("hidden");$("revOut").scrollIntoView({behavior:"smooth",block:"start"});};
-$("inqCopy").onclick=function(){if(lastInq)copyText(lastInq.draft_reply_restored);};
-$("revCopy").onclick=function(){if(lastRev)copyText(lastRev.draft_reply);};
-function tab(w){var inq=w==="inq";$("tabInq").classList.toggle("active",inq);$("tabRev").classList.toggle("active",!inq);$("secInq").classList.toggle("hidden",!inq);$("secRev").classList.toggle("hidden",inq);window.scrollTo(0,0);}
-$("tabInq").onclick=function(){tab("inq");};$("tabRev").onclick=function(){tab("rev");};
-loadInq();loadRev();
-window.KFZ={maskText:maskText,restoreText:restoreText,analyzeCustomerInquiry:analyzeCustomerInquiry,analyzeGoogleReview:analyzeGoogleReview,DEMO_INQUIRIES:DEMO_INQUIRIES,DEMO_REVIEWS:DEMO_REVIEWS};
+function copyText(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ toast("In Zwischenablage kopiert"); }).catch(function(){ fallbackCopy(txt); });
+  } else { fallbackCopy(txt); }
+}
+function fallbackCopy(txt){
+  var ta = $("copyFallback"); ta.value = txt; ta.select();
+  try{ document.execCommand("copy"); toast("In Zwischenablage kopiert"); }catch(e){ toast("Bitte Text manuell kopieren"); }
+}
+function summaryPills(el, obj){
+  var keys = Object.keys(obj || {});
+  el.innerHTML = keys.length
+    ? keys.map(function(k){ return '<span class="pill orange">'+esc(k)+': '+obj[k]+'×</span>'; }).join("")
+    : '<span class="pill">Keine sensiblen Daten gefunden</span>';
+}
+
+/* ===== Tab Navigation ===== */
+function switchTab(id){
+  var map = { call: ["tabCall","secCall"], boost: ["tabBoost","secBoost"], triage: ["tabTriage","secTriage"] };
+  Object.keys(map).forEach(function(k){
+    var on = k === id;
+    $(map[k][0]).classList.toggle("active", on);
+    $(map[k][0]).setAttribute("aria-selected", on ? "true" : "false");
+    $(map[k][1]).classList.toggle("hidden", !on);
+  });
+  window.scrollTo(0, 0);
+}
+$("tabCall").onclick = function(){ switchTab("call"); };
+$("tabBoost").onclick = function(){ switchTab("boost"); };
+$("tabTriage").onclick = function(){ switchTab("triage"); };
+
+/* ===== TAB 1: Anruf-Retter ===== */
+var currentPhoto = "";
+var lastOrderText = "";
+
+function renderSms(){
+  var ws = wsName();
+  $("smsText").innerHTML =
+    "Hallo! Hier ist " + esc(ws) + ". Wir stehen gerade unter der Hebebühne und konnten Ihren Anruf nicht annehmen.\n\n" +
+    "Schicken Sie uns kurz Ihr Anliegen &amp; gern ein Foto vom Fahrzeugschein – wir melden uns noch heute bei Ihnen:\n" +
+    '<span class="sms-link">https://anfrage.werkstatt-willich.de/kurz</span>';
+}
+
+function setPhoto(name){
+  currentPhoto = name || "";
+  var box = $("uploadBox");
+  if(currentPhoto){
+    box.classList.add("done");
+    $("uploadStatus").textContent = "✓ Angehängt: " + currentPhoto;
+  } else {
+    box.classList.remove("done");
+    $("uploadStatus").textContent = "Kein Foto angehängt";
+  }
+}
+
+function loadCallPreset(idx){
+  var p = CALL_PRESETS[idx];
+  $("callCaller").textContent = p.caller;
+  $("callContext").textContent = p.context;
+  $("cName").value = p.name;
+  $("cPhone").value = p.phone;
+  $("cPlate").value = p.plate;
+  $("cCar").value = p.car;
+  $("cCat").value = p.cat;
+  $("cTime").value = p.time;
+  $("cDesc").value = p.desc;
+  setPhoto(p.photo ? p.photoName : "");
+  Array.prototype.forEach.call($("callPresets").children, function(b, i){ b.classList.toggle("active", i === idx); });
+  renderSms();
+  buildOrderCard(p.value, false);
+}
+
+function estimateValue(cat){
+  if(cat === "Bremsen / Fahrwerk") return "ca. 350–550 € Umsatz (Beispiel Bremsen)";
+  if(cat === "HU / AU") return "ca. 280–450 € Umsatz (Beispiel HU/AU + Vorab-Check)";
+  if(cat === "Inspektion / Wartung") return "ca. 320–580 € Umsatz (Beispiel Inspektion)";
+  if(cat === "Warnleuchte / Panne (Dringend)") return "ca. 250–650 € Umsatz (Beispiel Diagnose + Reparatur)";
+  if(cat === "Unfall / Karosserie") return "ca. 600–1.800 € Umsatz (Beispiel Karosserie)";
+  return "ca. 120–450 € Umsatz (Beispiel Werkstattauftrag)";
+}
+
+function buildOrderCard(explicitVal, scroll){
+  var name = $("cName").value.trim() || "Nicht angegeben";
+  var phone = $("cPhone").value.trim() || "Nicht angegeben";
+  var car = $("cCar").value.trim() || "Nicht angegeben";
+  var plate = $("cPlate").value.trim() || "Nicht angegeben";
+  var cat = $("cCat").value;
+  var time = $("cTime").value;
+  var desc = $("cDesc").value.trim() || "–";
+  var urgent = cat.indexOf("Dringend") >= 0 || cat.indexOf("Bremsen") >= 0;
+  var val = explicitVal || estimateValue(cat);
+
+  $("ocTitle").textContent = "Auftrag · " + cat;
+  $("ocPrio").textContent = urgent ? "Hoch · Heute zurückrufen" : "Normal · Rückruf planen";
+  $("ocPrio").className = "pill " + (urgent ? "urgent" : "ok");
+  $("ocName").textContent = name;
+  $("ocPhone").textContent = phone;
+  $("ocCar").textContent = car;
+  $("ocPlate").textContent = plate;
+  $("ocDoc").textContent = currentPhoto ? "✓ " + currentPhoto + " (HSN/TSN lesbar)" : "Noch nicht hochgeladen";
+  $("ocTime").textContent = time;
+  $("ocDesc").textContent = desc;
+  $("ocValue").textContent = val;
+
+  lastOrderText =
+    "AUFTRAGS-KARTE (" + wsName() + ")\n" +
+    "Anliegen: " + cat + "\n" +
+    "Kunde: " + name + " | Tel: " + phone + "\n" +
+    "Fahrzeug: " + car + " | Kennz./HSN: " + plate + "\n" +
+    "Fahrzeugschein: " + (currentPhoto || "offen") + "\n" +
+    "Wunschtermin: " + time + "\n" +
+    "Notiz: " + desc;
+
+  if(scroll){
+    $("orderOut").scrollIntoView({ behavior: "smooth", block: "start" });
+    toast("Auftrags-Karte für Meister aktualisiert");
+  }
+}
+
+CALL_PRESETS.forEach(function(p, i){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.textContent = p.label;
+  b.onclick = function(){ loadCallPreset(i); };
+  $("callPresets").appendChild(b);
+});
+
+$("simCallBtn").onclick = function(){
+  renderSms();
+  toast("Automatische 15-Sek.-SMS ausgelöst");
+  $("smsPreview").scrollIntoView({ behavior: "smooth", block: "nearest" });
+};
+$("demoPhotoBtn").onclick = function(){ setPhoto("fahrzeugschein_demo_teil1.jpg"); toast("Beispielfoto angehängt"); };
+$("realFile").onchange = function(e){
+  var f = e.target.files && e.target.files[0];
+  if(f){ setPhoto(f.name); toast("Foto lokal ausgewählt"); }
+};
+$("buildCardBtn").onclick = function(){ buildOrderCard("", true); };
+$("copyOrderBtn").onclick = function(){ copyText(lastOrderText); };
+
+/* ===== TAB 2: Bewertungs-Turbo ===== */
+var boostChannel = "SMS";
+var lastBoostMsg = "";
+
+function renderBoost(notify){
+  var name = $("bName").value.trim() || "Kunde";
+  var contact = $("bContact").value.trim() || "Kundenkontakt";
+  var service = $("bService").value.trim() || "Ihren Werkstattbesuch";
+  var link = $("bLink").value.trim() || "https://g.page/r/muster-werkstatt/review";
+  var ws = wsName();
+
+  $("bChBadge").textContent = boostChannel;
+  $("bSendMeta").textContent = "Sofort nach Übergabe per " + boostChannel + " an " + contact;
+
+  var msg;
+  if(boostChannel === "E-Mail"){
+    msg = "Betreff: Danke für Ihren Besuch bei " + ws + "\n\n" +
+      "Guten Tag " + name + ",\n\n" +
+      "vielen Dank für Ihr Vertrauen bei " + service + "! Wir hoffen, Sie sind mit unserer Arbeit rundum zufrieden.\n\n" +
+      "Wenn Sie 30 Sekunden Zeit haben, freuen wir uns riesig über eine kurze Google-Bewertung – das hilft unserer Werkstatt in der Region enorm:\n" +
+      link + "\n\n" +
+      "Allzeit gute Fahrt!\nIhr Team von " + ws;
+  } else {
+    msg = "Hallo " + name + ", vielen Dank für Ihren Besuch bei " + ws + " (" + service + ")! " +
+      "Wenn alles zu Ihrer Zufriedenheit war, freuen wir uns sehr über eine kurze 30-Sekunden-Bewertung bei Google:\n" +
+      link + "\n\nAllzeit gute Fahrt!";
+  }
+  lastBoostMsg = msg;
+
+  var bubble = $("bMsgBubble");
+  bubble.className = "sms-bubble" + (boostChannel === "WhatsApp" ? " wa" : (boostChannel === "E-Mail" ? " in" : ""));
+  bubble.textContent = msg;
+
+  $("bRemBubble").textContent =
+    "Hallo " + name + ", kurze freundliche Erinnerung von " + ws + ": Falls Sie noch 30 Sekunden für eine Google-Bewertung zu " + service + " haben, freuen wir uns sehr: " + link + " – Danke & gute Fahrt!";
+
+  if(notify){
+    toast("Bewertungs-Nachricht (" + boostChannel + ") bereit");
+    $("boostOut").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
+BOOST_PRESETS.forEach(function(p, i){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip" + (i===0 ? " active" : ""); b.textContent = p.label;
+  b.onclick = function(){
+    $("bName").value = p.name;
+    $("bContact").value = p.contact;
+    $("bService").value = p.service;
+    if(p.contact.indexOf("@") >= 0) setBoostChannel("E-Mail");
+    Array.prototype.forEach.call($("boostPresets").children, function(x, j){ x.classList.toggle("active", j===i); });
+    renderBoost(false);
+  };
+  $("boostPresets").appendChild(b);
+});
+
+function setBoostChannel(ch){
+  boostChannel = ch;
+  Array.prototype.forEach.call($("bChannelSeg").children, function(btn){
+    btn.classList.toggle("active", btn.getAttribute("data-ch") === ch);
+  });
+  renderBoost(false);
+}
+Array.prototype.forEach.call($("bChannelSeg").children, function(btn){
+  btn.onclick = function(){ setBoostChannel(btn.getAttribute("data-ch")); };
+});
+$("genBoostBtn").onclick = function(){ renderBoost(true); };
+$("copyBoostBtn").onclick = function(){ copyText(lastBoostMsg); };
+
+/* Bonus: Review Reply inside Tab 2 */
+var rating = 5, lastRev = null;
+function setRating(r){
+  rating = r;
+  Array.prototype.forEach.call($("starRow").children, function(b){
+    b.classList.toggle("on", Number(b.getAttribute("data-r")) <= r);
+  });
+}
+Array.prototype.forEach.call($("starRow").children, function(b){
+  b.onclick = function(){ setRating(Number(b.getAttribute("data-r"))); };
+});
+DEMO_REVIEWS.forEach(function(d){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.textContent = d.label;
+  b.onclick = function(){ $("revName").value = (d.reviewer_name||d.reviewer||'') || ""; $("revText").value = d.text; setRating(d.rating); };
+  $("revExamples").appendChild(b);
+});
+$("revRun").onclick = function(){
+  var txt = $("revText").value.trim();
+  if(!txt){ toast("Bitte Bewertungstext eingeben"); return; }
+  var r = analyzeGoogleReview(txt, rating, $("revName").value, wsName());
+  lastRev = r;
+  $("revCat").textContent = r.review_category;
+  $("revStars").textContent = r.rating + " ★";
+  $("revRisk").textContent = r.risk_hint;
+  $("revMasked").innerHTML = hlTokens(r.masked_text);
+  $("revDraft").textContent = r.draft_reply;
+  $("revOut").classList.remove("hidden");
+};
+$("revCopy").onclick = function(){ if(lastRev) copyText(lastRev.draft_reply); };
+
+/* ===== TAB 3: DSGVO-Triage & Follow-up (Stufe 2) ===== */
+var lastInq = null;
+
+function runInq(scroll){
+  var txt = $("inqText").value.trim();
+  if(!txt){ toast("Bitte eine Kundenanfrage eingeben"); return; }
+  var r = analyzeCustomerInquiry(txt, wsName());
+  lastInq = r;
+  $("inqCat").textContent = r.category;
+  $("inqUrg").textContent = "Dringlichkeit: " + r.urgency;
+  $("inqUrg").className = "pill " + (r.urgency === "Hoch" ? "urgent" : "ok");
+  $("inqMissing").innerHTML = r.missing_info.length
+    ? r.missing_info.map(function(m){ return '<span class="pill urgent">Fehlt: ' + esc(m) + '</span>'; }).join("")
+    : '<span class="pill ok">✓ Alle wichtigen Angaben vorhanden</span>';
+  $("inqMasked").innerHTML = hlTokens(r.masked_text);
+  $("inqLeak").innerHTML = r.leaks_detected.length
+    ? '<span class="warn">Achtung: ' + r.leaks_detected.length + ' Wert(e) sichtbar</span>'
+    : '<span class="ok">✓ Leak-Check bestanden – keine Originalwerte im maskierten Text</span>';
+  summaryPills($("inqSummary"), r.masking_summary);
+  var keys = Object.keys(r.token_map);
+  $("inqMap").innerHTML = keys.length
+    ? keys.map(function(k){ return "<tr><td>"+esc(k)+"</td><td>"+esc(r.token_map[k])+"</td></tr>"; }).join("")
+    : "<tr><td>–</td><td>Keine Daten maskiert</td></tr>";
+  $("inqDraft").textContent = r.draft_reply_restored;
+  $("inqOut").classList.remove("hidden");
+  if(scroll) $("inqOut").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+DEMO_INQUIRIES.forEach(function(d, i){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip" + (i===0 ? " active" : ""); b.textContent = d.label;
+  b.onclick = function(){
+    $("inqText").value = d.text;
+    Array.prototype.forEach.call($("inqExamples").children, function(x, j){ x.classList.toggle("active", j===i); });
+    runInq(false);
+  };
+  $("inqExamples").appendChild(b);
+});
+$("inqRun").onclick = function(){ runInq(true); };
+$("inqCopy").onclick = function(){ if(lastInq) copyText(lastInq.draft_reply_restored); };
+
+/* Follow-ups (48h Offer & 24h Reminder) */
+function renderFollowups(){
+  var ws = wsName();
+  $("fuOfferText").textContent =
+    "Guten Tag Herr Berger,\n\n" +
+    "vor zwei Tagen haben wir Ihnen unser Angebot #KV-2026-184 (Bremsen vorne · VW Golf 7) zugeschickt. " +
+    "Haben Sie dazu noch Fragen, oder sollen wir direkt einen passenden Termin auf der Bühne für Sie reservieren?\n\n" +
+    "Antworten Sie einfach kurz auf diese Nachricht oder rufen Sie uns an.\n\nViele Grüße\nIhr Team von " + ws;
+
+  $("fuRemindText").textContent =
+    "Terminerinnerung von " + ws + ": Morgen um 08:30 Uhr ist Ihre Hebebühne für den VW Golf 7 (Bremsen & Inspektion) reserviert. " +
+    "Falls etwas dazwischenkommt, geben Sie uns bitte kurz Bescheid – wir freuen uns auf Sie!";
+}
+
+$("fuOfferBtn").onclick = function(){
+  $("fuOfferBtn").classList.add("active"); $("fuRemindBtn").classList.remove("active");
+  $("fuOfferPane").classList.remove("hidden"); $("fuRemindPane").classList.add("hidden");
+};
+$("fuRemindBtn").onclick = function(){
+  $("fuRemindBtn").classList.add("active"); $("fuOfferBtn").classList.remove("active");
+  $("fuRemindPane").classList.remove("hidden"); $("fuOfferPane").classList.add("hidden");
+};
+$("copyFuOffer").onclick = function(){ copyText($("fuOfferText").textContent); };
+$("copyFuRemind").onclick = function(){ copyText($("fuRemindText").textContent); };
+
+$("workshop").addEventListener("input", function(){
+  renderSms(); renderBoost(false); renderFollowups();
+});
+
+/* ===== Initial State ===== */
+loadCallPreset(0);
+renderBoost(false);
+renderFollowups();
+if(DEMO_INQUIRIES.length){ $("inqText").value = DEMO_INQUIRIES[0].text; runInq(false); }
+if(DEMO_REVIEWS.length){ $("revName").value = (DEMO_REVIEWS[0].reviewer_name||DEMO_REVIEWS[0].reviewer||'') || ""; $("revText").value = DEMO_REVIEWS[0].text; setRating(DEMO_REVIEWS[0].rating); }
+
+window.KFZ = { maskText: maskText, restoreText: restoreText, analyzeCustomerInquiry: analyzeCustomerInquiry, analyzeGoogleReview: analyzeGoogleReview };
+
 </script>
 </body>
 </html>
